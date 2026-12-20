@@ -32,3 +32,9 @@ if total>1000:
   st.error('Warning!You crossed the limit 1000!')
 else:
   st.success('You are under budget')
+st.subheader('Total By Category')
+food_total=0
+for item in st.session_state.expenses_list:
+  if item['category']=='Food':
+    food_total+=item['Amount']
+st.write('Food Total',food_total)
