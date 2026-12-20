@@ -17,3 +17,16 @@ st.subheader('All Expenses')
 st.table(st.session_state.expenses_list)
 total=total_money(st.session_state.expenses_list)
 st.write('Total Spent:',total)
+st.subheader('Level Up Features')
+if st.button('Clear All'):
+  st.session_state.expenses_list=[]
+  st.success('All Cleared') 
+if st.button('Delete Last'):
+  if len(st.session_state.expenses_list)>0:
+    st.session_state.expenses_list.pop()
+    st.success('Last Deleted')
+total=total_money(st.session_state.expenses_list)
+if total>1000:
+  st.error('Warning!You crossed the limit 1000!')
+else:
+  st.success('You are under budget')
