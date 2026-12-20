@@ -35,6 +35,6 @@ else:
 st.subheader('Total By Category')
 food_total=0
 for item in st.session_state.expenses_list:
-  if item['category']=='Food':
+  if item['Category']=='Food':
     food_total+=item['Amount']
 st.write('Food Total',food_total)
